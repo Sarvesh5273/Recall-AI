@@ -11,7 +11,9 @@
 
 <br />
 
-Recall AI lets a kirana store owner photograph their handwritten stock ledger — in Hindi, Gujarati, or Marathi — and get live digital inventory in seconds. No typing. No barcode scanner. No internet required.
+> **Status:** Tested at one grocery store for 15 days (about 20 scans). Handwriting accuracy was around 80–85%, not enough for daily use. Next step: collect real ledger pages from shops and fine-tune a handwriting model on them.
+
+Recall AI lets a kirana store owner photograph their handwritten stock ledger — in Hindi, Gujarati, or Marathi — and get live digital inventory in seconds. No typing. No barcode scanner.
 
 ## Features
 
