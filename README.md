@@ -4,7 +4,7 @@
 
   <br />
 
-  ![Tests](https://img.shields.io/badge/tests-passing-brightgreen)
+  [![Backend CI](https://github.com/Sarvesh5273/Recall-AI/actions/workflows/backend-ci.yml/badge.svg)](https://github.com/Sarvesh5273/Recall-AI/actions/workflows/backend-ci.yml)
   ![Platform](https://img.shields.io/badge/platform-Android-green)
   ![License](https://img.shields.io/badge/license-Proprietary-red)
 </div>
@@ -18,8 +18,8 @@ Recall AI lets a kirana store owner photograph their handwritten stock ledger �
 ## Features
 
 - Read handwritten ledgers in Hindi, Gujarati, and Marathi
-- Works fully offline — syncs automatically when connected
-- Self-improving — accuracy increases with every scan
+- Scans taken offline are saved on the phone and synced when connected
+- Remembers each shop's corrections and matches later scans against them first
 - Built for Android — designed for entry-level devices
 
 ## Stack
@@ -44,13 +44,13 @@ Recall AI lets a kirana store owner photograph their handwritten stock ledger �
 
 ```bash
 git clone https://github.com/Sarvesh5273/Recall-AI.git
-cd Recall-AI-Platform/backend
+cd Recall-AI/backend
 
 python -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 
-cp .env.example .env
+cp ../.env.example .env
 # Fill in all required values
 
 pytest -v
@@ -73,7 +73,7 @@ docker-compose up --build
 ## Project Structure
 
 ```
-Recall-AI-Platform/
+Recall-AI/
 ├── backend/          # FastAPI — API, OCR pipeline, job queue
 ├── RecallMobile/     # React Native — offline-first mobile app
 ├── admin-portal/     # Internal ops dashboard

@@ -236,7 +236,6 @@ class TestLoginOTP:
 class TestRateLimiting:
     """Login attempt rate limiting and lockout."""
 
-    @pytest.mark.xfail(reason="Rate limiting functions exist but not wired into login endpoint")
     def test_five_failed_attempts_triggers_lockout(self, mock_cosmos_container):
         """5 failed OTP attempts → account locked for 30 minutes."""
         import auth

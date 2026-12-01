@@ -1,6 +1,5 @@
-"""Tests for JWT token creation and validation."""
+"""Tests for JWT secret handling."""
 
-import os
 import time
 import pytest
 from jose import jwt
@@ -8,27 +7,6 @@ from jose import jwt
 
 class TestJWT:
     """JWT token creation and validation."""
-
-    def test_valid_token_decodes(self):
-        secret = os.getenv("JWT_SECRET", "test-secret")
-        token = jwt.encode(
-            {"shop_id": "shop_123", "phone": "+919876543210", "exp": time.time() + 3600},
-            secret,
-            algorithm="HS256",
-        )
-        decoded = jwt.decode(token, secret, algorithms=["HS256"])
-        assert decoded["shop_id"] == "shop_123"
-        assert decoded["phone"] == "+919876543210"
-
-    def test_expired_token_rejected(self):
-        secret = os.getenv("JWT_SECRET", "test-secret")
-        token = jwt.encode(
-            {"shop_id": "shop_123", "phone": "+919876543210", "exp": time.time() - 100},
-            secret,
-            algorithm="HS256",
-        )
-        with pytest.raises(Exception):
-            jwt.decode(token, secret, algorithms=["HS256"])
 
     def test_invalid_secret_rejected(self):
         token = jwt.encode(

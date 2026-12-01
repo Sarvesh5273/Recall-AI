@@ -30,7 +30,10 @@ Thumbs.db
 
 # IDE
 .vscode/
-.idea/RecallMobile/vendor/
+.idea/
+RecallMobile/vendor/
+*.log
+backend/*_logs.txt
 admin-portal/.vite
 admin-portal/dist
 admin-portal/node_modules
