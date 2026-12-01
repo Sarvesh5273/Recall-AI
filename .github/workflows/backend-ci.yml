@@ -10,7 +10,8 @@ on:
 
 jobs:
   lint-and-test:
-    runs-on: ubuntu-latest
+    # Python 3.9 (matches backend/Dockerfile) has no build for the ubuntu-26.04 runner
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: backend
