@@ -1,6 +1,6 @@
 # Recall AI
 
-![Recall AI, Microsoft Imagine Cup 2026 semifinalist. A handwritten ledger beside the five products in Live Vault.](docs/media/recall-banner.png)
+![Recall AI, Microsoft Imagine Cup 2026 semifinalist. Handwritten ledgers to digital inventory.](docs/media/recall-banner.png)
 
 **How much sugar came into the shop?** The ledger says “Sugar 20 kg” on one line and “साखर 20 kg” on another. In the demo, the shopkeeper photographs the page and sees one entry in inventory — **Sugar, 40 kg**.
 
