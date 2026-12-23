@@ -77,6 +77,17 @@ flowchart TD
 
 The [ledger endpoint](https://github.com/Sarvesh5273/Recall-AI/blob/61496431b8febae4dcb9751a2da7c8668a625f0d/backend/main.py#L396-L455) normally hands the scan to an [RQ worker](https://github.com/Sarvesh5273/Recall-AI/blob/61496431b8febae4dcb9751a2da7c8668a625f0d/backend/job_queue.py#L114-L180). If queue submission fails, the API processes the scan inline. The two paths use different OCR providers, so the same handwriting can produce different results.
 
+<details>
+<summary><strong>View full system architecture</strong></summary>
+
+![Recall AI architecture from phone sign-in and catalogue sync through scan processing, product matching, owner review and inventory updates.](docs/media/recall-architecture.svg)
+
+[Open the full-size vector diagram](docs/media/recall-architecture.svg)
+
+The [sync worker](RecallMobile/src/utils/SyncWorker.ts) searches the shop’s custom products automatically. If it cannot resolve an entry, the [review screen](RecallMobile/src/screens/MatchModal.tsx) lets the owner search both the master catalogue and custom products.
+
+</details>
+
 ## Run locally
 
 [![Backend CI](https://github.com/Sarvesh5273/Recall-AI/actions/workflows/backend-ci.yml/badge.svg)](https://github.com/Sarvesh5273/Recall-AI/actions/workflows/backend-ci.yml)

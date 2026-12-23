@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1690" viewBox="0 0 1200 1690" role="img" aria-labelledby="title desc">
+<title id="title">Recall AI system architecture</title>
+<desc id="desc">A shop signs in, synchronises a catalogue, uploads a saved scan and reviews unresolved items. The API routes queued and inline scans through OCR, checks shop corrections and updates inventory.</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#aba2cc"/></marker></defs>
+<rect width="1200" height="1690" fill="#100f20"/>
+<g font-family="Arial, sans-serif" fill="#faf9ff"><text x="44" y="58" text-anchor="start" fill="#fff" font-size="42" font-weight="700">Recall AI</text>
+<text x="1150" y="54" text-anchor="end" fill="#bba3ff" font-size="21" font-weight="700">SYSTEM ARCHITECTURE</text>
+<text x="44" y="116" text-anchor="start" fill="#bba3ff" font-size="22" font-weight="700">01</text>
+<text x="95" y="116" text-anchor="start" fill="#ffffff" font-size="27" font-weight="700">Sign in and refresh the catalogue</text>
+<rect x="54" y="141" width="332" height="112" rx="13" fill="#201f36" stroke="#bba3ff" stroke-width="1.5"/>
+<text x="220" y="173" text-anchor="middle" fill="#bba3ff" font-size="23" font-weight="700">Phone sign-in</text>
+<text x="220" y="204" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">Twilio sends an SMS code.</text>
+<text x="220" y="231" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">FastAPI verifies the code.</text>
+<rect x="434" y="141" width="332" height="112" rx="13" fill="#201f36" stroke="#72ddfd" stroke-width="1.5"/>
+<text x="600" y="173" text-anchor="middle" fill="#72ddfd" font-size="23" font-weight="700">Shop session</text>
+<text x="600" y="204" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">Cosmos DB shop account</text>
+<text x="600" y="231" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">30-day JWT</text>
+<rect x="814" y="141" width="332" height="112" rx="13" fill="#201f36" stroke="#bba3ff" stroke-width="1.5"/>
+<text x="980" y="173" text-anchor="middle" fill="#bba3ff" font-size="23" font-weight="700">Background sync</text>
+<text x="980" y="204" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">GET /master-catalog</text>
+<text x="980" y="231" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">Compare catalogue versions</text>
+<path d="M386 197h43" stroke="#aba2cc" stroke-width="2.5" marker-end="url(#tip)" fill="none"/>
+<path d="M766 197h43" stroke="#aba2cc" stroke-width="2.5" marker-end="url(#tip)" fill="none"/>
+<text x="600" y="290" text-anchor="middle" fill="#c5c0dc" font-size="20" font-weight="400">On login or app launch, a changed version refreshes WatermelonDB. Otherwise the phone keeps its local copy.</text>
+<text x="44" y="354" text-anchor="start" fill="#bba3ff" font-size="22" font-weight="700">02</text>
+<text x="95" y="354" text-anchor="start" fill="#ffffff" font-size="27" font-weight="700">Upload a restock or sale</text>
+<rect x="54" y="380" width="332" height="112" rx="13" fill="#201f36" stroke="#bba3ff" stroke-width="1.5"/>
+<text x="220" y="412" text-anchor="middle" fill="#bba3ff" font-size="23" font-weight="700">Android camera</text>
+<text x="220" y="443" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">WatermelonDB saves the</text>
+<text x="220" y="470" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">pending scan and scan ID.</text>
+<rect x="434" y="380" width="332" height="112" rx="13" fill="#201f36" stroke="#72ddfd" stroke-width="1.5"/>
+<text x="600" y="412" text-anchor="middle" fill="#72ddfd" font-size="23" font-weight="700">FastAPI on Azure</text>
+<text x="600" y="443" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">POST /process-ledger</text>
+<text x="600" y="470" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">Check shop and limits</text>
+<rect x="814" y="380" width="332" height="112" rx="13" fill="#201f36" stroke="#78e6c0" stroke-width="1.5"/>
+<text x="980" y="412" text-anchor="middle" fill="#78e6c0" font-size="23" font-weight="700">Cosmos DB marker</text>
+<text x="980" y="443" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">Create a record for the</text>
+<text x="980" y="470" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">shop and scan ID.</text>
+<path d="M386 436h43" stroke="#aba2cc" stroke-width="2.5" marker-end="url(#tip)" fill="none"/>
+<path d="M766 436h43" stroke="#aba2cc" stroke-width="2.5" marker-end="url(#tip)" fill="none"/>
+<text x="600" y="530" text-anchor="middle" fill="#c5c0dc" font-size="20" font-weight="400">An existing marker returns “Already processed”, even if work is ongoing. Only new scans continue below.</text>
+<text x="44" y="595" text-anchor="start" fill="#bba3ff" font-size="22" font-weight="700">03</text>
+<text x="95" y="595" text-anchor="start" fill="#ffffff" font-size="27" font-weight="700">Read the page</text>
+<rect x="54" y="623" width="332" height="112" rx="13" fill="#201f36" stroke="#72ddfd" stroke-width="1.5"/>
+<text x="220" y="655" text-anchor="middle" fill="#72ddfd" font-size="23" font-weight="700">Archive and dispatch</text>
+<text x="220" y="686" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">Try Azure Blob Storage,</text>
+<text x="220" y="713" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">then submit the scan.</text>
+<rect x="434" y="623" width="332" height="112" rx="13" fill="#201f36" stroke="#72ddfd" stroke-width="1.5"/>
+<text x="600" y="655" text-anchor="middle" fill="#72ddfd" font-size="23" font-weight="700">Queued job</text>
+<text x="600" y="686" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">Redis and RQ worker</text>
+<text x="600" y="713" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">Google Cloud Vision</text>
+<rect x="434" y="777" width="332" height="112" rx="13" fill="#201f36" stroke="#ffca86" stroke-width="1.5"/>
+<text x="600" y="809" text-anchor="middle" fill="#ffca86" font-size="23" font-weight="700">Inline fallback</text>
+<text x="600" y="840" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">If queue submission fails,</text>
+<text x="600" y="867" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">FastAPI calls Sarvam.</text>
+<rect x="814" y="623" width="332" height="112" rx="13" fill="#201f36" stroke="#72ddfd" stroke-width="1.5"/>
+<text x="980" y="655" text-anchor="middle" fill="#72ddfd" font-size="23" font-weight="700">Azure OpenAI</text>
+<text x="980" y="686" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">Extract product names,</text>
+<text x="980" y="713" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">quantities and units.</text>
+<path d="M386 679h43" stroke="#aba2cc" stroke-width="2.5" marker-end="url(#tip)" fill="none"/>
+<path d="M766 679h43" stroke="#aba2cc" stroke-width="2.5" marker-end="url(#tip)" fill="none"/>
+<path d="M220 735V833H429" stroke="#aba2cc" stroke-width="2.5" marker-end="url(#tip)" fill="none"/>
+<path d="M766 833H980V741" stroke="#aba2cc" stroke-width="2.5" marker-end="url(#tip)" fill="none"/>
+<text x="600" y="928" text-anchor="middle" fill="#c5c0dc" font-size="20" font-weight="400">For a queued scan, the phone gets a job ID and polls GET /job-status/{job_id} for results.</text>
+<text x="44" y="987" text-anchor="start" fill="#bba3ff" font-size="22" font-weight="700">04</text>
+<text x="95" y="987" text-anchor="start" fill="#ffffff" font-size="27" font-weight="700">Match each product</text>
+<rect x="54" y="1015" width="332" height="112" rx="13" fill="#201f36" stroke="#78e6c0" stroke-width="1.5"/>
+<text x="220" y="1047" text-anchor="middle" fill="#78e6c0" font-size="23" font-weight="700">Shop corrections</text>
+<text x="220" y="1078" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">Look up the name in saved</text>
+<text x="220" y="1105" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">Cosmos DB mappings.</text>
+<rect x="434" y="1015" width="332" height="112" rx="13" fill="#201f36" stroke="#72ddfd" stroke-width="1.5"/>
+<text x="600" y="1047" text-anchor="middle" fill="#72ddfd" font-size="23" font-weight="700">Unmatched names</text>
+<text x="600" y="1078" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">Batch into one GPT-4o mini</text>
+<text x="600" y="1105" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">matching request.</text>
+<rect x="814" y="1015" width="332" height="112" rx="13" fill="#201f36" stroke="#72ddfd" stroke-width="1.5"/>
+<text x="980" y="1047" text-anchor="middle" fill="#72ddfd" font-size="23" font-weight="700">Accept a suggestion?</text>
+<text x="980" y="1078" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">Catalogue ID exists and</text>
+<text x="980" y="1105" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">score is at least 85/100.</text>
+<path d="M386 1071h43" stroke="#aba2cc" stroke-width="2.5" marker-end="url(#tip)" fill="none"/>
+<path d="M766 1071h43" stroke="#aba2cc" stroke-width="2.5" marker-end="url(#tip)" fill="none"/>
+<text x="600" y="1166" text-anchor="middle" fill="#c5c0dc" font-size="20" font-weight="400">Saved matches and accepted suggestions update stock directly. Unresolved entries return to the phone.</text>
+<text x="44" y="1226" text-anchor="start" fill="#bba3ff" font-size="22" font-weight="700">05</text>
+<text x="95" y="1226" text-anchor="start" fill="#ffffff" font-size="27" font-weight="700">Resolve unfamiliar items and update stock</text>
+<rect x="54" y="1254" width="332" height="112" rx="13" fill="#201f36" stroke="#bba3ff" stroke-width="1.5"/>
+<text x="220" y="1286" text-anchor="middle" fill="#bba3ff" font-size="23" font-weight="700">Local match</text>
+<text x="220" y="1317" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">Fuse.js searches custom</text>
+<text x="220" y="1344" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">products on the phone.</text>
+<rect x="434" y="1254" width="332" height="112" rx="13" fill="#201f36" stroke="#ffca86" stroke-width="1.5"/>
+<text x="600" y="1286" text-anchor="middle" fill="#ffca86" font-size="23" font-weight="700">No match? Review inbox</text>
+<text x="600" y="1317" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">Check quantity and search</text>
+<text x="600" y="1344" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">catalogue and custom SKUs.</text>
+<rect x="814" y="1254" width="332" height="112" rx="13" fill="#201f36" stroke="#ffca86" stroke-width="1.5"/>
+<text x="980" y="1286" text-anchor="middle" fill="#ffca86" font-size="23" font-weight="700">Owner decision</text>
+<text x="980" y="1317" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">Map to an existing item</text>
+<text x="980" y="1344" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">or create a custom item.</text>
+<path d="M386 1310h43" stroke="#aba2cc" stroke-width="2.5" marker-end="url(#tip)" fill="none"/>
+<path d="M766 1310h43" stroke="#aba2cc" stroke-width="2.5" marker-end="url(#tip)" fill="none"/>
+<rect x="54" y="1421" width="332" height="112" rx="13" fill="#201f36" stroke="#72ddfd" stroke-width="1.5"/>
+<text x="220" y="1453" text-anchor="middle" fill="#72ddfd" font-size="23" font-weight="700">Mapped item</text>
+<text x="220" y="1484" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">POST /sync-mapped-item</text>
+<text x="220" y="1511" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">Local or manual match</text>
+<rect x="434" y="1421" width="332" height="112" rx="13" fill="#201f36" stroke="#78e6c0" stroke-width="1.5"/>
+<text x="600" y="1453" text-anchor="middle" fill="#78e6c0" font-size="23" font-weight="700">Cosmos DB inventory</text>
+<text x="600" y="1484" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">Restock adds units.</text>
+<text x="600" y="1511" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">A sale removes units.</text>
+<rect x="814" y="1421" width="332" height="112" rx="13" fill="#201f36" stroke="#72ddfd" stroke-width="1.5"/>
+<text x="980" y="1453" text-anchor="middle" fill="#72ddfd" font-size="23" font-weight="700">Custom item</text>
+<text x="980" y="1484" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">POST /create-custom-item</text>
+<text x="980" y="1511" text-anchor="middle" fill="#dedbec" font-size="21" font-weight="400">Save the new SKU locally.</text>
+<path d="M870 1366V1393H325V1416" stroke="#aba2cc" stroke-width="2.5" marker-end="url(#tip)" fill="none"/>
+<path d="M220 1366V1416" stroke="#aba2cc" stroke-width="2.5" marker-end="url(#tip)" fill="none"/>
+<path d="M980 1366V1416" stroke="#aba2cc" stroke-width="2.5" marker-end="url(#tip)" fill="none"/>
+<path d="M386 1477h43" stroke="#aba2cc" stroke-width="2.5" marker-end="url(#tip)" fill="none"/>
+<path d="M814 1477h-43" stroke="#aba2cc" stroke-width="2.5" marker-end="url(#tip)" fill="none"/>
+<text x="600" y="1575" text-anchor="middle" fill="#c5c0dc" font-size="20" font-weight="400">When a manual mapping changes the name, the API tries to save the correction for the next scan.</text>
+<text x="600" y="1613" text-anchor="middle" fill="#c5c0dc" font-size="20" font-weight="400">Live Vault reads current stock from GET /inventory. The owner can adjust a physical count.</text>
+<text x="600" y="1660" text-anchor="middle" fill="#c5c0dc" font-size="20" font-weight="400">Operations    ·    GET /health    ·    Rate limits    ·    Circuit breakers    ·    Optional Sentry reporting</text>
+</g></svg>
